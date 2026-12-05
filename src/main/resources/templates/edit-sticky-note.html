@@ -1,0 +1,119 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout/main}"
+>
+  <head>
+    <title>Edit Sticky Note</title>
+  </head>
+  <body>
+    <!-- Injects into Fragment 1 -->
+    <h3 class="sticky-notes-title" layout:fragment="page-title">
+      <span
+        >Sticky Note /
+        <span th:text="${note.name}">Sticky Note Name</span></span
+      >
+    </h3>
+
+    <!-- Injects into Fragment 2 -->
+    <div layout:fragment="content">
+      <div class="row">
+        <div class="col-4">
+          <form th:action="@{'/update/' + ${note.id}}" method="post">
+            <div class="row">
+              <h4>Edit Sticky Note</h4>
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="sticky_note_name">Sticky Note Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sticky_note_name"
+                    name="name"
+                    th:value="${note.getName()}"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="sticky_note_description"
+                    >Sticky Note Description</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sticky_note_description"
+                    name="description"
+                    th:value="${note.getDescription()}"
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    for="sticky_note_color"
+                    th:style="'color: ' + ${note.color}"
+                    >Color
+                  </label>
+                  <select
+                    name="color"
+                    class="form-control"
+                    id="sticky_note_color"
+                  >
+                    <option
+                      th:selected="${note.getColor()} == 'lightblue'"
+                      value="lightblue"
+                    >
+                      Blue
+                    </option>
+                    <option
+                      th:selected="${note.getColor()} == 'lightpink'"
+                      value="lightpink"
+                    >
+                      Pink
+                    </option>
+                    <option
+                      th:selected="${note.getColor()} == 'antiquewhite'"
+                      value="antiquewhite"
+                    >
+                      Antique White
+                    </option>
+                    <option
+                      th:selected="${note.getColor()} == 'lightgreen'"
+                      value="lightgreen"
+                    >
+                      Green
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="sticky_note_status">Status </label>
+                  <select
+                    name="status"
+                    class="form-control"
+                    id="sticky_note_status"
+                  >
+                    <option
+                      th:selected="${note.getStatus().name} == 'ACTIVE'"
+                      value="ACTIVE"
+                    >
+                      Active
+                    </option>
+                    <option
+                      th:selected="${note.getStatus().name} == 'DISABLED'"
+                      value="DISABLED"
+                    >
+                      Disabled
+                    </option>
+                  </select>
+                </div>
+                <br />
+                <div class="form-group">
+                  <button class="btn btn-primary">Submit</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

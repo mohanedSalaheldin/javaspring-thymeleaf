@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>My Notes</title>
+</head>
+<body>
+
+<h3 class="sticky-notes-title" layout:fragment="page-title">My Sticky Notes</h3>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col-3">
+            <div class="card" style="background-color: antiquewhite">
+                <div class="card-body">
+                    <h5 class="card-title">Sticky Note Name</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">Created : 20/12/2023</h6>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                        of the card's content.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <a th:href="@{/sticky-note}" class="card-link">View Note</a>
+                        <div>
+                            <a href="#" class="btn btn-sm btn-warning">Edit</a>
+                            <button type="button" class="btn btn-sm btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-3">
+            <div class="card" style="background-color: lightgreen">
+                <div class="card-body">
+                    <h5 class="card-title">Sticky Note Name</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">Created : 20/12/2023</h6>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                        of the card's content.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <a th:href="@{/sticky-note}" class="card-link">View Note</a>
+                        <div>
+                            <a href="#" class="btn btn-sm btn-warning">Edit</a>
+                            <button type="button" class="btn btn-sm btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-3">
+            <div class="card" style="background-color: lightpink">
+                <div class="card-body">
+                    <h5 class="card-title">Sticky Note Name</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">Created : 20/12/2023</h6>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                        of the card's content.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <a th:href="@{/sticky-note}" class="card-link">View Note</a>
+                        <div>
+                            <a href="#" class="btn btn-sm btn-warning">Edit</a>
+                            <button type="button" class="btn btn-sm btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-3">
+            <div class="card" style="background-color: lightblue">
+                <div class="card-body">
+                    <h5 class="card-title">Sticky Note Name</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">Created : 20/12/2023</h6>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                        of the card's content.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <a th:href="@{/sticky-note}" class="card-link">View Note</a>
+                        <div>
+                            <a href="#" class="btn btn-sm btn-warning">Edit</a>
+                            <button type="button" class="btn btn-sm btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

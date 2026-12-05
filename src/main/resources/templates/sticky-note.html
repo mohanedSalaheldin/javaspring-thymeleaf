@@ -1,0 +1,67 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout/main}"
+>
+  <head>
+    <title>Sticky Note</title>
+  </head>
+  <body>
+    <h3
+      class="sticky-notes-title d-flex justify-content-between align-items-center"
+      layout:fragment="page-title"
+    >
+      <span
+        >Sticky Note /
+        <span th:text="${note.name}">Sticky Note Name</span></span
+      >
+      <a
+        th:href="@{'/edit-sticky-note/' + ${note.id}}"
+        class="btn btn-warning btn-sm"
+        >Edit</a
+      >
+    </h3>
+
+    <div layout:fragment="content">
+      <div class="row">
+        <div class="col-12">
+          <div class="card" th:style="'background-color: ' + ${note.color}">
+            <div class="card-body">
+              <h5 class="card-title" th:text="${note.name}">
+                Sticky Note Name
+              </h5>
+              <h6 class="card-subtitle mb-2 text-muted">
+                Created :
+                <span
+                  th:text="${#temporals.format(note.createdAt, 'dd/MM/yyyy')}"
+                ></span>
+              </h6>
+              <p class="card-text" th:text="${note.description}">
+                Some quick example text to build on the card title and make up
+                the bulk of the card's content.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">
+                Created : 20/12/2023
+              </h6>
+              <p class="card-text">
+                Some quick example text to build on the card title and make up
+                the bulk of the card's content.
+              </p>
+              <button class="btn btn-sm btn-danger">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
