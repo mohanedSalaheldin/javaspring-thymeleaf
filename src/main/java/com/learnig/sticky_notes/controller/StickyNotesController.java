@@ -10,9 +10,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.learnig.sticky_notes.model.dto.AddStickyNoteDto;
+import com.learnig.sticky_notes.model.dto.NoteDto;
 import com.learnig.sticky_notes.model.dto.StickyNoteDto;
 import com.learnig.sticky_notes.model.dto.UpdateStickyNoteDto;
 import com.learnig.sticky_notes.model.entity.StickyNote;
+import com.learnig.sticky_notes.service.NoteService;
 import com.learnig.sticky_notes.service.StickyNotesService;
 
 import lombok.RequiredArgsConstructor;
@@ -22,6 +24,7 @@ import lombok.RequiredArgsConstructor;
 public class StickyNotesController {
 
     private final StickyNotesService service;
+    private final NoteService noteService;
 
     @GetMapping("")
     public String home(Model model) {
@@ -38,7 +41,9 @@ public class StickyNotesController {
     @GetMapping("sticky-note/{id}")
     public String stickyNote(@PathVariable(name = "id") Long id, Model model) {
         StickyNoteDto noteDto = this.service.getNoteById(id);
+        List<NoteDto> subNotes = noteService.getAllNotes(id);
         model.addAttribute("note", noteDto);
+        model.addAttribute("subNotes", subNotes);
         return "sticky-note";
     }
 

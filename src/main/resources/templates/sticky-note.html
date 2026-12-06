@@ -13,15 +13,26 @@
       class="sticky-notes-title d-flex justify-content-between align-items-center"
       layout:fragment="page-title"
     >
-      <span
-        >Sticky Note /
-        <span th:text="${note.name}">Sticky Note Name</span></span
-      >
-      <a
-        th:href="@{'/edit-sticky-note/' + ${note.id}}"
-        class="btn btn-warning btn-sm"
-        >Edit</a
-      >
+      <span>
+        Sticky Note / <span th:text="${note.name}">Sticky Note Name</span>
+      </span>
+
+      <div class="d-flex gap-2">
+        <a
+          th:href="@{'/edit-sticky-note/' + ${note.id}}"
+          class="btn btn-warning btn-sm"
+        >
+          Edit
+        </a>
+        <button
+          class="btn btn-success btn-sm"
+          type="button"
+          data-bs-toggle="modal"
+          data-bs-target="#addNoteModel"
+        >
+          Add
+        </button>
+      </div>
     </h3>
 
     <div layout:fragment="content">
@@ -47,18 +58,79 @@
         </div>
       </div>
       <div class="row">
-        <div class="col-12">
+        <div class="col-12" th:each="subNote: ${subNotes}">
           <div class="card">
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">
-                Created : 20/12/2023
+                Created :
+                <span
+                  th:text="${#temporals.format(subNote.createdAt, 'dd/MM/yyyy')}"
+                ></span>
               </h6>
-              <p class="card-text">
+              <p class="card-text" th:text="${subNote.note}">
                 Some quick example text to build on the card title and make up
                 the bulk of the card's content.
               </p>
-              <button class="btn btn-sm btn-danger">Delete</button>
+              <form
+                th:action="@{ '/note/delete/' +${subNote.id}}"
+                method="post"
+                style="display: inline"
+              >
+                <button type="submit" class="btn btn-sm btn-danger">
+                  Delete
+                </button>
+              </form>
             </div>
+          </div>
+        </div>
+      </div>
+      <!-- Model -->
+      <div
+        class="modal fade"
+        id="addNoteModel"
+        tabindex="-1"
+        aria-labelledby="addNoteModelLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form th:action="@{'/note/add/' + ${note.id}}" method="post">
+              <div class="modal-header">
+                <h5 class="modal-title" id="addNoteModelLabel">
+                  Add New Sticky Note
+                </h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+
+              <div class="modal-body">
+                <div class="form-group mb-3">
+                  <label for="note" class="form-label">Note</label>
+                  <textarea
+                    class="form-control"
+                    id="note"
+                    name="note"
+                    rows="3"
+                    required
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Close
+                </button>
+                <button type="submit" class="btn btn-primary">Save</button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
